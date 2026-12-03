@@ -4,8 +4,127 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MintChabby — 3D Virtual Robot</title>
-    <link rel="stylesheet" href="./style.css" />
+   
   </head>
+  <style>:root {
+  --navy-deep: #0b192c;
+  --navy-mid: #1e3e62;
+  --mint-bright: #3ef3af;
+  --mint-soft: #a3f7d6;
+  --cream-wall: #f4efe6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #23395d 0%, var(--navy-deep) 100%);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+}
+
+#worldCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.hud-top {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(11, 25, 44, 0.82);
+  border: 1px solid rgba(62, 243, 175, 0.45);
+  padding: 8px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.badge h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--mint-bright);
+}
+
+.badge small {
+  font-size: 0.75rem;
+  color: var(--mint-soft);
+  opacity: 0.85;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mint-bright);
+  box-shadow: 0 0 10px var(--mint-bright);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+#statusText {
+  font-size: 0.88rem;
+  color: var(--mint-soft);
+  padding-left: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.controls-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(11, 25, 44, 0.85);
+  border: 1px solid rgba(62, 243, 175, 0.35);
+  padding: 10px 22px;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  backdrop-filter: blur(8px);
+}
+
+.controls-card strong {
+  color: var(--mint-bright);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.65;
+  }
+}</style>
   <body>
     <div id="app">
       <canvas id="worldCanvas"></canvas>

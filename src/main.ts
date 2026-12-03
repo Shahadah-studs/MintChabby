@@ -92,6 +92,7 @@ class MintChabbyWorld {
     this.bindEvents();
     requestAnimationFrame(this.loop);
   }
+
   private resize(): void {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.width = window.innerWidth;
@@ -204,6 +205,7 @@ class MintChabbyWorld {
       this.statusEl.textContent = `Status: ${text}`;
     }
   }
+
   private transformPoint(
     local: Vec3,
     origin: Vec3,
@@ -250,12 +252,12 @@ class MintChabbyWorld {
     );
 
     const rawFaces: { indices: number[]; color: string }[] = [
-      { indices:, color: palette.top },
-      { indices:, color: palette.front },
-      { indices:, color: palette.front },
-      { indices:, color: palette.side },
-      { indices:, color: palette.side },
-      { indices:, color: palette.bottom || palette.side },
+      { indices: [3, 2, 6, 7], color: palette.top },
+      { indices: [4, 5, 6, 7], color: palette.front },
+      { indices: [1, 0, 3, 2], color: palette.front },
+      { indices: [5, 1, 2, 6], color: palette.side },
+      { indices: [0, 4, 7, 3], color: palette.side },
+      { indices: [0, 1, 5, 4], color: palette.bottom || palette.side },
     ];
 
     return rawFaces.map((f) => {
@@ -507,6 +509,7 @@ class MintChabbyWorld {
       this.drawPolygon(face);
     }
   }
+
   private renderMintChabby(): void {
     const hoverBob =
       this.walkCycle > 0
